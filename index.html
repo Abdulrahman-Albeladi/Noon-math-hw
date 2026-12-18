@@ -9,44 +9,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Tajawal:wght@700&amp;display=swap">
-  <link rel="stylesheet" href="library.css">
-  <script src="library.js" defer></script>
+  <link rel="stylesheet" href="library.css?v=2">
+  <script src="library.js?v=2" defer></script>
 </head>
-<body>
+<body class="landing">
   <main>
-    <header>
-      <div class="bar">
-        <a href="./" aria-label="نون، الصفحة الرئيسية"><img src="brand/noon.png" alt="نون" width="116" height="25"></a>
-        <span>الفصل الدراسي الأول <i></i> ١٤٤٨ هـ</span>
-      </div>
-      <div class="intro">
-        <div>
-          <h1>أوراق العمل <em>والتدريب</em></h1>
-          <p id="hint">اختر مدرستك ثم صفّك، أو اختر اللغة الإنجليزية للتدرّب حسب مستواك.</p>
-        </div>
-        <img src="brand/reading.svg" alt="" class="art">
-      </div>
-    </header>
+    <header><a class="logo" href="./" aria-label="نون، الرئيسية"><img src="brand/noon.png" alt="نون" width="116" height="25"></a></header>
     <nav class="sections" aria-label="أقسام المكتبة">
-      <a href="?section=finals" data-section="finals" aria-current="page"><span data-icon="star"></span>أوراق عمل الاختبارات النهائية <small>جديد</small></a>
-      <a href="worksheets/index.html" data-section="worksheets"><span data-icon="file"></span>أوراق العمل</a>
-      <a href="activities/index.html" data-section="activities"><span data-icon="pencil"></span>الأنشطة التدريبية</a>
+      <a href="?section=finals" data-section="finals" aria-current="page">أوراق عمل الاختبارات النهائية</a>
+      <a href="worksheets/index.html" data-section="worksheets">أوراق العمل</a>
+      <a href="activities/index.html" data-section="activities">الأنشطة التدريبية</a>
     </nav>
-    <section id="finals" class="panel" aria-label="أوراق عمل الاختبارات النهائية">
-      <div class="row">
-        <h2>المدرسة</h2>
-        <nav id="schools" class="choices" aria-label="المدرسة"></nav>
-      </div>
-      <div class="row">
-        <h2>الصف أو المستوى</h2>
-        <nav id="grades" class="choices" aria-label="الصف أو اللغة الإنجليزية"></nav>
-      </div>
-      <div class="row" id="subject-row">
-        <h2>المادة</h2>
-        <nav id="subjects" class="choices" aria-label="المادة"></nav>
-      </div>
-      <div id="resources" aria-live="polite" aria-atomic="true"></div>
-      <noscript>فعّل جافاسكربت لعرض خيارات المدرسة والصف والمادة.</noscript>
+    <section id="finals" aria-labelledby="choose">
+      <h1 id="choose">اختر مدرستك</h1>
+      <nav class="schools" aria-label="المدرسة">
+        <a href="riyadh/" aria-label="مدارس المسارات الرياض"><span>مدارس المسارات <strong>الرياض</strong></span></a>
+        <a href="qassim/" aria-label="مدارس النخبة القصيم"><span>مدارس النخبة <strong>القصيم</strong></span></a>
+      </nav>
     </section>
     <section class="panel archive" id="worksheets" hidden>
         <a class="tree-root-title" href="worksheets/index.html">
