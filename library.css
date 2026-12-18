@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.6 var(--text)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--facets) center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("brand/facets-rtl.jpg") center/cover no-repeat}
 .landing:not(.past)::before{background-image:url("brand/desert-rtl.jpg")}
 main{max-width:960px;width:91%;margin:auto;padding:36px 0 64px}
 h1,h2,h3,p{margin:0}
