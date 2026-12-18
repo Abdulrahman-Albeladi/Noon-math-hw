@@ -10,28 +10,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Tajawal:wght@700&amp;display=swap">
   <link rel="stylesheet" href="../library.css?v=4">
-  <script src="../library.js?v=2" defer></script>
+  <link rel="stylesheet" href="../brand/menus.css">
+  <link rel="stylesheet" href="../finals/reader.css?v=1">
+  <script src="../library.js?v=5" defer></script>
 </head>
-<body data-school="qassim">
+<body class="directory" data-school="qassim">
   <main>
     <header>
       <a class="logo" href="../" aria-label="نون، الرئيسية"><img src="../brand/noon.png" alt="نون" width="116" height="25"></a>
       <a class="back" href="../?section=finals">تغيير المدرسة</a>
     </header>
-    <div class="heading">
-      <p>أوراق عمل الاختبارات النهائية</p>
-      <h1>مدارس النخبة القصيم</h1>
-    </div>
-    <section class="panel picker">
-      <h2>الصف أو المستوى</h2>
-      <nav id="grades" class="choices" aria-label="الصف أو اللغة الإنجليزية"></nav>
-      <div id="subject-row" hidden>
-        <h2>المادة</h2>
-        <nav id="subjects" class="choices" aria-label="المادة"></nav>
-      </div>
-      <div id="resources" aria-live="polite" aria-atomic="true" hidden></div>
-      <noscript>فعّل جافاسكربت لعرض أوراق العمل.</noscript>
+    <section class="hero">
+      <h1></h1>
+      <p class="sub"></p>
     </section>
+    <nav id="menu" class="grid"></nav>
+    <section id="reader" aria-label="ورقة العمل" hidden>
+      <div class="tools">
+        <nav id="versions" aria-label="نسخة ورقة العمل"></nav>
+        <div class="actions">
+          <button id="zoom" type="button" aria-pressed="false" aria-label="تكبير ورقة العمل" hidden>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8"/><path class="plus" d="M10 6v8"/>
+            </svg>
+          </button>
+          <a class="print-pdf" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM16 10.5h2"/>
+            </svg>
+            طباعة PDF
+          </a>
+        </div>
+      </div>
+      <p id="status" role="status">جارٍ تحميل ورقة العمل…</p>
+      <div id="pages"></div>
+    </section>
+    <noscript>فعّل جافاسكربت لعرض أوراق العمل.</noscript>
   </main>
 </body>
 </html>

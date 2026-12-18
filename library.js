@@ -60,44 +60,77 @@ function renderSchool(params) {
   const available = catalog[school];
   const grade = params.get('grade');
   const selected = params.get('subject');
-  const english = school === 'riyadh' && selected === 'english';
-  const list = !english && Object.hasOwn(available, grade) ? available[grade] : [];
-  const gradeLinks = Object.keys(available).map(g =>
-    anchor(grades[g], query({grade:g}), !english && g === grade));
-  gradeLinks.push(anchor(subjects.english, school === 'qassim' ? qassimLinks.english :
-    query({subject:'english'}), english));
-  byId('grades').replaceChildren(...gradeLinks);
-
-  // A sole subject, such as Riyadh secondary math, needs no extra click.
+  const schoolName = document.title.split(' | ')[0];
+  const list = Object.hasOwn(available, grade) ? available[grade] : [];
   const subject = list.length === 1 ? list[0] : list.includes(selected) ? selected : null;
-  byId('subject-row').hidden = list.length < 2;
-  byId('subjects').replaceChildren(...list.map(key => {
-    const direct = school === 'qassim' && key === 'math';
-    return anchor(subjects[key], direct ? qassimLinks.math : query({grade,subject:key}),
-      !direct && subject === key);
-  }));
-  const links = byId('resources');
-  links.replaceChildren();
-  links.hidden = true;
-  if (english) {
-    links.append(...levels.map((level,i) => anchor('المستوى '+level,
-      'https://press.noon.edu.sa/p/esl-level-'+(i+1)+'-practice/')));
-  } else if (subject && !(school === 'qassim' && subject === 'math')) {
-    const path = '../finals/'+subject+grade;
-    const paired = ['math','physics','arabic'].includes(subject);
-    if (list.length === 1) {
-      const heading = document.createElement('h2');
-      heading.textContent = subjects[subject];
-      links.append(heading);
+  const menu = byId('menu');
+  const back = document.querySelector('.back');
+  const atSchool = './' + location.hash;
+  const link = args => query(args) + location.hash;
+
+  function heading(title, caption, parent, label) {
+    document.querySelector('h1').textContent = title;
+    document.querySelector('.sub').textContent = caption;
+    document.title = title + ' | ' + caption + ' | نون';
+    if (parent) {
+      back.href = parent;
+      back.textContent = label;
     }
-    links.append(anchor(paired ? 'بدون حلول' : 'ورقة العمل مع الحلول', path+'.pdf'));
-    if (paired) links.append(anchor('مع الحلول', path+'-solved.pdf'));
-    for (const a of links.querySelectorAll('a')) {
-      a.target = '_blank';
-      a.rel = 'noopener';
-    }
+    menu.setAttribute('aria-label', title);
   }
-  links.hidden = !links.childElementCount;
+  function choice(label, href) {
+    const a = anchor('', href);
+    a.classList.add('choice');
+    const h = document.createElement('h2');
+    h.textContent = label;
+    a.append(h);
+    menu.append(a);
+  }
+  function layout() {
+    if ([3,5].includes(menu.childElementCount)) menu.classList.add('three');
+  }
+
+  if (selected === 'english' && school === 'riyadh') {
+    heading(subjects.english, schoolName, atSchool, 'العودة إلى الصفوف');
+    levels.forEach((level,i) => choice('المستوى '+level,
+      'https://press.noon.edu.sa/p/esl-level-'+(i+1)+'-practice/'));
+    return layout();
+  }
+  if (!list.length) {
+    heading(schoolName, 'اختر الصف أو اللغة الإنجليزية');
+    for (const g of Object.keys(available)) choice(grades[g], link({grade:g}));
+    choice(subjects.english, school === 'qassim' ? qassimLinks.english : link({subject:'english'}));
+    return layout();
+  }
+  if (!subject || (school === 'qassim' && subject === 'math')) {
+    heading(grades[grade], schoolName + ' · اختر المادة', atSchool, 'العودة إلى الصفوف');
+    for (const key of list) {
+      const external = school === 'qassim' && key === 'math';
+      choice(subjects[key], external ? qassimLinks.math : link({grade,subject:key}));
+    }
+    return layout();
+  }
+
+  const paired = ['math','physics','arabic'].includes(subject);
+  const solved = paired && params.get('solved') === '1';
+  const pdf = '../finals/'+subject+grade+(solved ? '-solved' : '')+'.pdf';
+  heading(subjects[subject]+' · '+grades[grade], schoolName+' · الاختبار النهائي',
+    list.length === 1 ? atSchool : link({grade}),
+    list.length === 1 ? 'العودة إلى الصفوف' : 'العودة إلى المواد');
+  document.body.classList.add('reading');
+  menu.hidden = true;
+  const versions = byId('versions');
+  if (paired) {
+    versions.append(anchor('بدون حلول', link({grade,subject}), !solved),
+      anchor('مع الحلول', link({grade,subject,solved:1}), solved));
+  } else {
+    versions.textContent = 'ورقة العمل مع الحلول';
+  }
+  document.querySelector('.print-pdf').href = pdf;
+  byId('reader').hidden = false;
+  import('./finals/reader.js?v=1').then(module => module.show(pdf)).catch(() => {
+    byId('status').textContent = 'تعذّر عرض الورقة هنا. اضغط على «طباعة PDF» لفتح النسخة الأصلية.';
+  });
 }
 
 function render() {
@@ -109,7 +142,7 @@ document.querySelectorAll('.schools a, .archive a[href$=".html"], .back, .logo')
   if (!a.hash) a.hash = location.hash;
 });
 document.addEventListener('click', event => {
-  const a = event.target.closest('a[data-section],.choices a:not(.outbound)');
+  const a = event.target.closest('a[data-section]');
   if (!a || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   if (a.hasAttribute('aria-current')) return;
@@ -120,5 +153,5 @@ document.addEventListener('click', event => {
   render();
   group.querySelector('[aria-current]')?.focus({preventScroll:true});
 });
-window.addEventListener('popstate',render);
+if (!school) window.addEventListener('popstate',render);
 render();
