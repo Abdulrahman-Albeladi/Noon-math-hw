@@ -18,10 +18,11 @@
   .tools .print-pdf:hover{background:var(--ink)}
   #zoom:hover,#versions a:hover{background:var(--sand)}
 }
-#status,.error{background:var(--card);color:var(--deep);padding:18px;text-align:center;border-radius:14px}
-.leaf-page{margin:0 auto 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:auto;overscroll-behavior-x:contain}
-.leaf-page canvas{display:block;width:100%;height:auto}
-.zoomed .leaf-page canvas{width:175%}
+#status{background:var(--card);color:var(--deep);padding:18px;text-align:center;border-radius:14px}
+.leaf-page{margin:0 auto 20px;background:#fff;overflow:auto;overscroll-behavior-x:contain}
+.leaf-page img{display:block;width:100%;max-width:none;height:auto}
+.leaf-page button{display:block;margin:24px auto;padding:10px 20px;color:var(--deep);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer;font:inherit}
+.zoomed .leaf-page img{width:175%}
 @media(max-width:760px){
   .directory .choice:last-child:nth-child(5){grid-column:auto}
   .reading main{width:96%;padding-top:14px}
@@ -33,8 +34,8 @@
   .tools a,#versions{font-size:14px}
   #versions a,.tools .print-pdf{padding:5px 9px;gap:5px;white-space:nowrap}
   .tools button{width:40px;border:0}
-  .zoomed .leaf-page canvas{width:210%}
-  .leaf-page{border-radius:12px;margin-bottom:12px}
+  .zoomed .leaf-page img{width:210%}
+  .leaf-page{margin-bottom:12px}
 }
 @media(max-width:365px){
   .tools .print-pdf svg{display:none}
@@ -42,8 +43,10 @@
   .tools{flex-wrap:wrap}
 }
 @media print{
-  body::before,header,.hero,.tools,#status{display:none!important}
-  .reading main,.leaf-page,.zoomed .leaf-page canvas{width:100%;max-width:none;margin:0;padding:0;border:none;border-radius:0;overflow:visible}
-  .leaf-page:not(:last-child){break-after:page}
   @page{size:A4;margin:0}
+  body.reading,body.reading main,.leaf-page{width:100%;max-width:none;margin:0;padding:0;border:0;background:#fff;overflow:visible}
+  body.reading::before,.reading header,.reading .hero,.tools,#status{display:none!important}
+  .leaf-page{break-inside:avoid}
+  .leaf-page:not(:last-child){break-after:page}
+  .leaf-page img,.zoomed .leaf-page img{width:100%;max-height:296.9mm;object-fit:contain}
 }

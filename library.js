@@ -128,7 +128,7 @@ function renderSchool(params) {
   }
   document.querySelector('.print-pdf').href = pdf;
   byId('reader').hidden = false;
-  import('./finals/reader.js?v=1').then(module => module.show(pdf)).catch(() => {
+  import('./finals/reader.js?v=2').then(module => module.show(pdf)).catch(() => {
     byId('status').textContent = 'تعذّر عرض الورقة هنا. اضغط على «طباعة PDF» لفتح النسخة الأصلية.';
   });
 }
