@@ -1,0 +1,7 @@
+:root{
+  --facets:url("facets-rtl.jpg");
+  --paper:#f7f1e6;--sand:#f4eee0;--card:#fdfbf6;--ink:#3a2318;--ash:#6b6152;
+  --clay:#b75c38;--deep:#9c4a26;--line:#e4d9c7;--teal:#647067;
+  --text:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+  --title:"Tajawal",Tahoma,Arial,sans-serif;
+}

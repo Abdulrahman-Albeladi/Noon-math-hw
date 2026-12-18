@@ -1,0 +1,98 @@
+@import url("ink.css");
+
+/* Preserve the original A4 dimensions, notation, and pagination when printing. */
+.sheet-head{display:none}
+.ab-table th,.ans-table th,.answer-table th,.answers .ans-table th{background:var(--deep);color:#fff;border-color:var(--ink)}
+.easy{background:var(--teal)}
+.medium{background:#e6dbca}
+.hard{background:var(--clay)}
+@media screen{
+  html{min-height:100%;background:var(--paper) var(--facets) center/cover fixed no-repeat}
+  html body{margin:0!important;background:transparent!important;padding:0 0 80px!important;color:var(--ink)}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;width:min(92%,210mm);margin:0 auto;padding:24px 0;direction:rtl}
+  .sheet-head a{display:flex;text-decoration:none;align-items:center;gap:8px;min-height:44px;color:var(--deep);font:600 16px/1.5 var(--text)}
+  .sheet-head .back:before{content:'→';font:20px/1 Arial,sans-serif}
+  .sheet-head img{width:108px;height:auto}
+  .sheet-head a:focus-visible,.print:focus-visible,.collab-toolbar :focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+  .sheet-head a:hover{text-decoration:underline}
+  .document{width:100%;max-width:210mm}
+  body .page,body .page.final-page{
+    width:min(100% - 24px,210mm)!important;max-width:210mm;
+    height:auto!important;min-height:0!important;overflow:visible!important;
+    margin:0 auto 20px!important;padding:clamp(15px,4vw,34px);
+    border-radius:16px;border:1px solid var(--line);background:var(--card);
+  }
+  body .page .footer,body .page.final-page .final-footer{
+    position:static!important;margin-top:20px;clear:both;color:var(--ash);
+    font:500 13px/1.6 var(--text)!important
+  }
+  body .page .noon-logo{display:none}
+  body.worksheet .header{grid-template-columns:1fr auto}
+  body .page :is(.title,.cover-title,.cover-sub,.ab-title,.lesson-title,.chapter,.section-title,.legend-title){
+    font-family:var(--title)!important;font-weight:700;line-height:1.5;color:var(--ink)
+  }
+  body .page :is(.chapter,.section-title,.cover-sub,.ab-sub,.qnum,.num){color:var(--deep)}
+  body .page :is(.q,.qbox,.meta,.student,.fields,.qtext,.qhead,.opt,.opttext,.stem,.solution,.ws-reference,.skill,.ref,.worksheet-solution,.ab-sub,td,th,.legend){
+    font-family:var(--text)!important;line-height:1.65
+  }
+  .page .qbox,.page .q{background:var(--card);border-color:var(--line);border-radius:12px}
+  .page .qbox{padding-block:18px;margin-block:14px}
+  .page .q{padding:14px;margin-block:12px}
+  .page .qa-block>.q{margin:0;border-radius:12px 12px 0 0}
+  .page .qa-block .solution,.page .worksheet-solution,.page .given,.page .steps{background:var(--sand);color:var(--ink)}
+  .page .qa-block .solution{border-radius:0 0 12px 12px;padding:12px 14px}
+  .page .worksheet-solution{padding:8px 12px;margin-block:10px}
+  .page :is(.stem,.qhead,.opt,.opttext,.solution,.worksheet-solution,.title+.chapter,.section-title,.ab-sub,.info td,.given,.fields,.student){font-size:16px!important}
+  .page :is(.ref,.skill,.ws-reference,.meta){font-size:14px!important}
+  .page .qdot{width:12px;height:12px;top:24px;right:12px}
+  .page .accent,.page .rule{background:var(--clay);height:3px;border-radius:4px}
+  .page :is(.ab-table,.ans-table,.answer-table){font-size:15px}
+  .page :is(.ab-table,.ans-table,.answer-table) td{padding:10px;border-color:var(--line)}
+  .page :is(.ab-table,.ans-table,.answer-table) tr:nth-child(even) td{background:var(--sand)}
+  .page .legend{flex-wrap:wrap;gap:12px 28px}
+  .page .cover-title{margin-top:0}
+  .page .info{width:92%}
+  .page .qbox,.page .q,.page .solution,.page .graph-wrap,.page .ab-table td,.page .graphrow,.page .worksheet-solution{overflow-x:auto}
+  .page .graph,.page .diagram{max-width:100%;height:auto}
+  .page .opt,.page .qtext,.page .stem,.page .qhead{min-width:0}
+  body .print,.collab-toolbar{background:var(--ink);color:white;border:0;border-radius:11px;font:600 14px/1.6 var(--text);padding:9px 13px}
+  .collab-toolbar a,.collab-toolbar button{font-family:var(--text);font-size:14px;color:var(--ink)}
+}
+@media screen and (max-width:700px){
+  .sheet-head{padding:14px 0}
+  .sheet-head img{width:94px}
+  .sheet-head a{font-size:14px}
+  .page .header,.page .student,.page .fields{gap:10px;flex-wrap:wrap}
+  .page .student,.page .fields{display:none}
+  .page .header .meta{font-size:13px!important}
+  .page .title,.page .lesson-title,.page .ab-title,.page .cover-title{font-size:21px!important}
+  .page .info{width:100%;margin:16px auto}
+  .page .info td{padding:6px;font-size:14px!important;overflow-wrap:anywhere}
+  .page .qbox,.page .q{padding:12px}
+  .page .qbox .qline{padding-right:16px;font-size:16px}
+  .page .qdot{right:9px;top:20px;width:10px;height:10px}
+  .page .qbox[data-optional-question="true"] .qline{padding-left:0}
+  .page .qbox[data-optional-question="true"] .qline>.optional-mark{position:static;margin-inline:6px}
+  .page .q .options,.page .qbox .options{display:flex;flex-direction:column;gap:7px;margin:10px 0 5px!important;min-height:0!important}
+  .page .opt{min-height:0!important;align-items:baseline}
+  .page .optlabel,.page .lab,.page .opt b{flex-shrink:0}
+  .page .graph-pair{flex-direction:column}
+  .page .graph-pair .graphrow{width:100%}
+  body .page.page3 article[data-q="13"] .diagram.compact{float:none!important;width:90%!important;margin:8px auto!important}
+  body .page.page3 article[data-q="13"] .options{margin-left:0!important;min-height:0!important}
+  .page :is(.ab-table,.ans-table,.answer-table){display:block;overflow-x:auto;max-width:100%;font-size:14px}
+  .page :is(.ab-table,.ans-table,.answer-table) :is(th,td){padding:7px}
+  .page .ab-table .n{min-width:48px}
+  .page .ab-table .ans{min-width:86px}
+  .page .ab-table .exp{min-width:148px}
+  .page .footer{flex-wrap:wrap;gap:4px}
+  .collab-toolbar{max-width:calc(100vw - 16px);left:8px;bottom:8px;gap:6px;flex-wrap:wrap;padding:7px}
+  .collab-toolbar .sync{min-width:0}
+}
+@media screen and (max-width:700px){
+  .page .options .option-row{flex-direction:column;gap:8px}
+  .page .opt.correct{margin:3px;padding:3px}
+  .page .header .title{font-size:18px!important}
+  .page .q .graphrow{margin-inline:0}
+  .page .qbox .formula.center{overflow-x:auto;padding-block:4px}
+}

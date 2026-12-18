@@ -1,0 +1,46 @@
+/* School page shell and typography come from library.css. */
+.directory .hero{text-align:center;margin:clamp(34px,8vh,90px) auto 30px}
+.directory .hero h1{font-size:clamp(29px,4vw,44px);text-wrap:balance}
+.sub{color:var(--deep);margin-top:8px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice,.card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:24px 26px}
+.choice{display:flex;flex-direction:column;justify-content:center;position:relative;min-height:110px}
+a.choice{padding-inline-end:58px}
+a.choice::after{content:"←";position:absolute;inset-inline-end:22px;top:50%;transform:translateY(-50%);font:26px/1 Arial,sans-serif;color:var(--deep)}
+.choice h2{font-size:23px;line-height:1.45}
+.label,.weeksub{margin:4px 0 0;color:var(--ash);font-size:16px}
+article.choice{text-align:center;align-items:center}
+article.choice .go{margin-top:18px}
+.card{max-width:876px;margin:auto}
+.setrow,.dayrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0;border-top:1px solid var(--line)}
+.setrow:first-child{border:0;padding-top:0}
+.setrow:last-child,.dayrow:last-child{padding-bottom:0}
+.daytitle,.settitle,.weektitle,.legacy-title{font:700 19px/1.55 var(--title)}
+.card>.settitle{text-align:center;margin-bottom:18px}
+.links{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;flex:none}
+.links a,.go{display:flex;align-items:center;justify-content:center;background:var(--deep);color:white;border:1px solid var(--deep);border-radius:11px;min-height:46px;font-size:16px;font-weight:600;line-height:1.5;padding:8px 18px;text-align:center}
+.links a.secondary,.links a:not(:first-child){color:var(--deep);background:var(--card)}
+.links a.guide{background:var(--sand);border-color:var(--line);color:var(--ink)}
+.weekhead{margin-bottom:17px}
+.weektitle{font-size:23px}
+.pill{float:left;background:var(--sand);color:var(--deep);border-radius:20px;font-size:14px;padding:3px 13px}
+.legacy-title{margin:28px 0 0;background:var(--sand);padding:10px 14px;border-radius:9px 9px 0 0}
+.weekblock{scroll-margin-top:170px}
+@media(hover:hover){
+  a.choice:hover{background:var(--sand);border-color:var(--clay)}
+  .links a:hover,.go:hover{background:var(--ink);color:white;border-color:var(--ink)}
+}
+@media(max-width:760px){
+  .directory .hero{margin:32px auto 22px}
+  .directory .back{max-width:61%;text-align:left;line-height:1.5}
+  .directory .grid{grid-template-columns:1fr;gap:12px}
+  .choice,.card{padding:18px}
+  .choice{min-height:76px}
+  .choice h2{font-size:20px}
+  .label,.sub,.weeksub{font-size:15px}
+  .dayrow,.setrow{align-items:stretch;flex-direction:column;gap:10px;padding:15px 0}
+  .settitle,.daytitle{font-size:17px}
+  .links a{flex:1 1 auto;min-width:90px;font-size:15px;padding:8px}
+  .weekblock{scroll-margin-top:130px}
+}
