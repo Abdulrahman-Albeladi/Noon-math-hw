@@ -15,7 +15,7 @@ const catalog = {
   qassim: {
     10: ['math', 'chemistry', 'biology', 'arabic'],
     11: ['math', 'physics', 'chemistry', 'biology', 'arabic'],
-    12: ['math', 'physics', 'chemistry', 'biology']
+    12: ['math', 'physics', 'chemistry']
   }
 };
 const qassimLinks = {
