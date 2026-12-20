@@ -1,6 +1,16 @@
 /* School and subject selectors share the midterm menu styles. */
 .directory .choice.outbound::after{content:'↖';margin:0}
-.directory .choice:last-child:nth-child(5){grid-column:span 2}
+.directory .three .choice:last-child:nth-child(5){grid-column:span 2}
+/* Qassim has three grade links followed by two school-wide subjects. */
+.directory .qassim-menu{grid-template-columns:repeat(6,minmax(0,1fr))}
+.qassim-menu .choice{grid-column:span 2}
+.qassim-menu .choice.outbound{grid-column:span 3}
+@media(max-width:760px){
+  .directory .qassim-menu{gap:clamp(6px,2vw,12px)}
+  .qassim-menu .choice{padding:12px 4px;align-items:center;text-align:center;gap:4px}
+  .qassim-menu .choice h2{font-size:clamp(15px,4vw,20px);text-wrap:balance}
+  .qassim-menu .choice::after{position:static;transform:none;font-size:21px}
+}
 .reading main{max-width:840px;padding-top:24px}
 .reading .hero{margin:22px 0}
 .reading .hero h1{font-size:clamp(25px,4vw,34px)}
@@ -24,7 +34,7 @@
 .leaf-page button{display:block;margin:24px auto;padding:10px 20px;color:var(--deep);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer;font:inherit}
 .zoomed .leaf-page img{width:175%}
 @media(max-width:760px){
-  .directory .choice:last-child:nth-child(5){grid-column:auto}
+  .directory .three .choice:last-child:nth-child(5){grid-column:auto}
   .reading main{width:96%;padding-top:14px}
   .reading header{padding-inline:10px}
   .reading .hero{margin:16px 0}

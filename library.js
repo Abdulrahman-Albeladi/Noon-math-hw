@@ -13,9 +13,9 @@ const catalog = {
     12: ['math']
   },
   qassim: {
-    10: ['math', 'chemistry', 'biology', 'arabic'],
-    11: ['math', 'physics', 'chemistry', 'biology', 'arabic'],
-    12: ['math', 'physics', 'chemistry']
+    10: ['chemistry', 'biology', 'arabic'],
+    11: ['physics', 'chemistry', 'biology', 'arabic'],
+    12: ['physics', 'chemistry']
   }
 };
 const qassimLinks = {
@@ -97,17 +97,21 @@ function renderSchool(params) {
     return layout();
   }
   if (!list.length) {
-    heading(schoolName, 'اختر الصف أو اللغة الإنجليزية');
+    const qassim = school === 'qassim';
+    heading(schoolName, qassim ? 'اختر الصف أو المادة' : 'اختر الصف أو اللغة الإنجليزية');
     for (const g of Object.keys(available)) choice(grades[g], link({grade:g}));
-    choice(subjects.english, school === 'qassim' ? qassimLinks.english : link({subject:'english'}));
+    if (qassim) {
+      menu.classList.add('qassim-menu');
+      choice(subjects.math, qassimLinks.math);
+      choice(subjects.english, qassimLinks.english);
+      return;
+    }
+    choice(subjects.english, link({subject:'english'}));
     return layout();
   }
-  if (!subject || (school === 'qassim' && subject === 'math')) {
+  if (!subject) {
     heading(grades[grade], schoolName + ' · اختر المادة', atSchool, 'العودة إلى الصفوف');
-    for (const key of list) {
-      const external = school === 'qassim' && key === 'math';
-      choice(subjects[key], external ? qassimLinks.math : link({grade,subject:key}));
-    }
+    for (const key of list) choice(subjects[key], link({grade,subject:key}));
     return layout();
   }
 
