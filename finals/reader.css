@@ -4,7 +4,7 @@
 /* Qassim has three grade links followed by two school-wide subjects. */
 .directory .qassim-menu{grid-template-columns:repeat(6,minmax(0,1fr))}
 .qassim-menu .choice{grid-column:span 2}
-.qassim-menu .choice.outbound{grid-column:span 3}
+.qassim-menu .choice.outbound,.qassim-menu .choice.school-wide{grid-column:span 3}
 @media(max-width:760px){
   .directory .qassim-menu{gap:clamp(6px,2vw,12px)}
   .qassim-menu .choice{padding:12px 4px;align-items:center;text-align:center;gap:4px}
@@ -60,3 +60,5 @@
   .leaf-page:not(:last-child){break-after:page}
   .leaf-page img,.zoomed .leaf-page img{width:100%;max-height:296.9mm;object-fit:contain}
 }
+
+.tools .print-pdf[aria-disabled=true]{opacity:.65;cursor:wait}

@@ -90,11 +90,56 @@ function renderSchool(params) {
     if ([3,5].includes(menu.childElementCount)) menu.classList.add('three');
   }
 
-  if (selected === 'english' && school === 'riyadh') {
-    heading(subjects.english, schoolName, atSchool, 'العودة إلى الصفوف');
-    levels.forEach((level,i) => choice('المستوى '+level,
-      'https://press.noon.edu.sa/p/esl-level-'+(i+1)+'-practice/'));
-    return layout();
+  if (selected === 'english') {
+    const qassim = school === 'qassim';
+    const level = qassim ? 1 : Number(params.get('level'));
+    const englishHome = link({subject:'english'});
+    if (!Number.isInteger(level) || level < 1 || level > levels.length) {
+      heading(subjects.english, schoolName, atSchool, 'العودة إلى الصفوف');
+      levels.forEach((label,i) => choice('المستوى '+label, link({subject:'english',level:i+1})));
+      return layout();
+    }
+    const base = {subject:'english',level};
+    const levelTitle = subjects.english + ' · المستوى ' + levels[level-1];
+    const interactive = qassim ? qassimLinks.english : 'https://press.noon.edu.sa/p/esl-level-'+level+'-practice/';
+    if (params.get('format') !== 'paper') {
+      heading(levelTitle, schoolName+' · اختر طريقة المراجعة', qassim ? atSchool : englishHome, qassim ? 'العودة إلى الصفوف' : 'العودة إلى المستويات');
+      choice('أوراق العمل (PDF)', link({...base,format:'paper'}));
+      choice('التدريبات التفاعلية', interactive);
+      return;
+    }
+    const solved = params.get('solved') === '1';
+    const name = 'esl-'+(qassim ? 'qassim-1' : level)+(solved ? '-solved' : '');
+    const pdf = '../finals/'+name+'.pdf';
+    heading(levelTitle, schoolName+' · الاختبار النهائي', link(base), 'العودة إلى الخيارات');
+    document.body.classList.add('reading');
+    menu.hidden = true;
+    const paper = {...base,format:'paper'};
+    byId('versions').append(anchor('بدون حلول',link(paper),!solved),anchor('مع الحلول',link({...paper,solved:1}),solved));
+    const print = document.querySelector('.print-pdf');
+    print.href = '#';
+    print.setAttribute('aria-disabled','true');
+    print.addEventListener('click',event=>{
+      if (print.getAttribute('aria-disabled') === 'true') { event.preventDefault(); }
+    });
+    byId('reader').hidden = false;
+    fetch(pdf+'.b64').then(response=>{
+      if (!response.ok) throw new Error('PDF unavailable');
+      return response.text();
+    }).then(encoded=>{
+      const bytes=Uint8Array.from(atob(encoded.trim()), c=>c.charCodeAt(0));
+      print.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+      print.removeAttribute('aria-disabled');
+      print.download=name+'.pdf';
+    }).catch(()=>{
+      print.removeAttribute('aria-disabled');
+      print.removeAttribute('target');
+      print.onclick=event=>{event.preventDefault();window.print();};
+    });
+    import('./finals/reader.js?v=3').then(module=>module.show(pdf,true)).catch(()=>{
+      byId('status').textContent='تعذّر عرض الورقة هنا. اضغط على «طباعة PDF» لفتح النسخة الأصلية.';
+    });
+    return;
   }
   if (!list.length) {
     const qassim = school === 'qassim';
@@ -103,7 +148,8 @@ function renderSchool(params) {
     if (qassim) {
       menu.classList.add('qassim-menu');
       choice(subjects.math, qassimLinks.math);
-      choice(subjects.english, qassimLinks.english);
+      choice(subjects.english, link({subject:'english'}));
+      menu.lastElementChild.classList.add('school-wide');
       return;
     }
     choice(subjects.english, link({subject:'english'}));

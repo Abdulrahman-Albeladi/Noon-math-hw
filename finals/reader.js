@@ -1,8 +1,8 @@
-import copies from './pages/index.js?v=2';
+import copies from './pages/index.js?v=3';
 
 // Each file is a lossless full-page render of the matching print PDF.
 // Keep the image untouched, even for users with different system fonts.
-export function show(url) {
+export function show(url, encoded = false) {
   const name = url.slice(url.lastIndexOf('/') + 1, -4);
   const {count, rev, width, height} = copies[name];
   const pages = document.querySelector('#pages');
@@ -40,7 +40,14 @@ export function show(url) {
     function load() {
       block.setAttribute('aria-busy','true');
       block.replaceChildren(image);
-      image.src = source.href;
+      if (encoded) {
+        const encodedUrl = new URL(source.href);
+        encodedUrl.pathname += '.b64';
+        fetch(encodedUrl).then(response=>{
+          if (!response.ok) throw new Error('Page unavailable');
+          return response.text();
+        }).then(data=>{image.src='data:image/webp;base64,'+data.trim();}).catch(()=>image.onerror());
+      } else image.src = source.href;
     }
     load();
     blocks.push(block);
