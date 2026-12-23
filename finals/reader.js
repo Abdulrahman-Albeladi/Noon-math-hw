@@ -1,8 +1,8 @@
-import copies from './pages/index.js?v=3';
+import copies from './pages/index.js?v=4';
 
 // Each file is a lossless full-page render of the matching print PDF.
 // Keep the image untouched, even for users with different system fonts.
-export function show(url, encoded = false) {
+export async function show(url, encoded = false) {
   const name = url.slice(url.lastIndexOf('/') + 1, -4);
   const {count, rev, width, height} = copies[name];
   const pages = document.querySelector('#pages');
@@ -13,6 +13,35 @@ export function show(url, encoded = false) {
   const fragment = document.createDocumentFragment();
   const title = document.querySelector('h1').textContent;
 
+  const linked = document.body.classList.contains('math9');
+  const links = linked ? (await import('./pages/math9-links.js?v=1')).default[name] : null;
+  function pageContent(image, index) {
+    if (!links) return image;
+    const sheet = document.createElement('div');
+    sheet.className = 'page-sheet';
+    sheet.append(image);
+    links[index].forEach(([page, left, top, width, height, offset], row) => {
+      const jump = document.createElement('button');
+      jump.type = 'button';
+      const label = page === 0 ? 'العودة إلى الفهرس'
+        : name !== 'math9-exams' ? 'السؤال ' + numbers.format(row + 1)
+        : index > 0 ? 'العودة إلى النموذج'
+        : (row < 5 ? 'النموذج ' : 'حلول النموذج ') + numbers.format(row % 5 + 1);
+      jump.setAttribute('aria-label', label);
+      jump.style.cssText = 'left:'+left+'%;top:'+top+'%;width:'+width+'%;height:'+height+'%';
+      jump.onclick = () => {
+        const target = blocks[page];
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        const r = target.getBoundingClientRect();
+        const toolbar = document.querySelector('.tools');
+        window.scrollBy(0, r.top + r.height * offset / 100 - toolbar.offsetHeight - 20);
+      };
+      sheet.append(jump);
+    });
+    return sheet;
+  }
+
   for (let i = 1; i <= count; i++) {
     const block = document.createElement('div');
     block.className = 'leaf-page';
@@ -20,6 +49,7 @@ export function show(url, encoded = false) {
     image.alt = title + '، صفحة ' + numbers.format(i) + ' من ' + numbers.format(count);
     image.width = width;
     image.height = height;
+    if (linked && i > 2) image.loading = 'lazy';
     image.decoding = 'async';
     image.fetchPriority = i === 1 ? 'high' : 'low';
     const source = new URL('./pages/' + name + '/' + i + '.webp', import.meta.url);
@@ -39,7 +69,7 @@ export function show(url, encoded = false) {
     };
     function load() {
       block.setAttribute('aria-busy','true');
-      block.replaceChildren(image);
+      block.replaceChildren(pageContent(image, i - 1));
       if (encoded) {
         const encodedUrl = new URL(source.href);
         encodedUrl.pathname += '.b64';

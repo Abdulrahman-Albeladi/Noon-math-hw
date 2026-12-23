@@ -161,6 +161,33 @@ function renderSchool(params) {
     return layout();
   }
 
+  if (school === 'riyadh' && grade === '9' && subject === 'math') {
+    const exams = params.get('format') === 'exams';
+    const solved = !exams && params.get('solved') === '1';
+    const name = exams ? 'math9-exams' : solved ? 'math9-solved' : 'math9';
+    const pdf = '../finals/' + name + '.pdf';
+    const description = exams ? '٥ نماذج تدريبية · الحلول في نهاية الملف'
+      : solved ? 'ورقة العمل مع الحلول · ٧١ سؤالًا' : 'ورقة العمل بدون حلول · ٧١ سؤالًا';
+    heading(subjects.math + ' · ' + grades[grade], description, link({grade}), 'العودة إلى المواد');
+    document.body.classList.add('reading', 'math9');
+    menu.hidden = true;
+    const versions = byId('versions');
+    versions.setAttribute('aria-label', 'ملفات مراجعة الرياضيات');
+    versions.append(
+      anchor('بدون حلول', link({grade,subject}), !exams && !solved),
+      anchor('مع الحلول', link({grade,subject,solved:1}), solved),
+      anchor('نماذج الاختبارات', link({grade,subject,format:'exams'}), exams)
+    );
+    byId('reader').hidden = false;
+    byId('reader').setAttribute('aria-label', description);
+    byId('status').textContent = 'جارٍ تحميل الملف…';
+    document.querySelector('.print-pdf').href = pdf + '?v=final-71';
+    import('./finals/reader.js?v=4').then(module => module.show(pdf)).catch(() => {
+      byId('status').textContent = 'تعذّر عرض الملف هنا. اضغط على «طباعة PDF» لفتح النسخة الأصلية.';
+    });
+    return;
+  }
+
   const paired = ['math','physics','arabic'].includes(subject);
   const solved = paired && params.get('solved') === '1';
   const pdf = '../finals/'+subject+grade+(solved ? '-solved' : '')+'.pdf';

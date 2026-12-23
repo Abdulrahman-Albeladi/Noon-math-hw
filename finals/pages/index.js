@@ -97,14 +97,14 @@ export default {
     "height": 2526
   },
   "math9-solved": {
-    "rev": "171eb702aced",
-    "count": 11,
+    "rev": "6fca2d9111c1",
+    "count": 19,
     "width": 1785,
     "height": 2526
   },
   "math9": {
-    "rev": "06dfe897884c",
-    "count": 9,
+    "rev": "cfc54974511f",
+    "count": 19,
     "width": 1785,
     "height": 2526
   },
@@ -185,5 +185,11 @@ export default {
     "rev": "200c2175e8ce",
     "width": 1191,
     "height": 1684
+  },
+  "math9-exams": {
+    "rev": "b51f0d7db02a",
+    "count": 54,
+    "width": 1785,
+    "height": 2526
   }
 };
