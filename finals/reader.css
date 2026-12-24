@@ -63,24 +63,24 @@
 
 .tools .print-pdf[aria-disabled=true]{opacity:.65;cursor:wait}
 
-/* Grade 9 math has three documents and linked PDF previews. */
-.math9 .page-sheet{width:100%;position:relative}
-.math9 .zoomed .page-sheet{width:175%}
-.math9 .page-sheet img{width:100%}
-.math9 .page-sheet button{position:absolute;border:0;background:transparent;padding:0;margin:0;cursor:pointer}
-.math9 .page-sheet button:focus-visible{outline:2px solid var(--deep);outline-offset:-2px}
-@media(hover:hover){.math9 .page-sheet button:hover{background:#16836518}}
+/* Grade 9 math and science each have three documents and linked PDF previews. */
+:is(.math9,.science9) .page-sheet{width:100%;position:relative}
+:is(.math9,.science9) .zoomed .page-sheet{width:175%}
+:is(.math9,.science9) .page-sheet img{width:100%}
+:is(.math9,.science9) .page-sheet button{position:absolute;border:0;background:transparent;padding:0;margin:0;cursor:pointer}
+:is(.math9,.science9) .page-sheet button:focus-visible{outline:2px solid var(--deep);outline-offset:-2px}
+@media(hover:hover){:is(.math9,.science9) .page-sheet button:hover{background:#16836518}}
 @media(max-width:760px){
-  .math9 .zoomed .page-sheet{width:210%}
-  .math9 .tools{flex-wrap:wrap}
-  .math9 #versions{flex:1}
-  .math9 #versions a{flex:auto;padding-inline:5px}
+  :is(.math9,.science9) .zoomed .page-sheet{width:210%}
+  :is(.math9,.science9) .tools{flex-wrap:wrap}
+  :is(.math9,.science9) #versions{flex:1}
+  :is(.math9,.science9) #versions a{flex:auto;padding-inline:5px}
 }
 @media(max-width:540px){
-  .math9 #versions{flex-basis:100%}
-  .math9 .actions{width:100%;justify-content:space-between}
-  .math9 .print-pdf{min-height:38px}
-  .math9 #zoom{min-height:38px}
+  :is(.math9,.science9) #versions{flex-basis:100%}
+  :is(.math9,.science9) .actions{width:100%;justify-content:space-between}
+  :is(.math9,.science9) .print-pdf{min-height:38px}
+  :is(.math9,.science9) #zoom{min-height:38px}
 }
-@media(max-width:350px){.math9 #versions a{font-size:13px;padding-inline:2px}}
-@media print{.math9 .page-sheet,.math9 .zoomed .page-sheet{width:100%}.math9 .page-sheet button{display:none}}
+@media(max-width:350px){:is(.math9,.science9) #versions a{font-size:13px;padding-inline:2px}}
+@media print{:is(.math9,.science9) .page-sheet,:is(.math9,.science9) .zoomed .page-sheet{width:100%}:is(.math9,.science9) .page-sheet button{display:none}}

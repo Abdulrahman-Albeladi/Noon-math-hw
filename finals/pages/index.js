@@ -133,8 +133,8 @@ export default {
     "height": 2526
   },
   "science9": {
-    "rev": "34364951f15e",
-    "count": 8,
+    "rev": "3cbdfeb8d356",
+    "count": 17,
     "width": 1785,
     "height": 2526
   },
@@ -189,6 +189,18 @@ export default {
   "math9-exams": {
     "rev": "b51f0d7db02a",
     "count": 54,
+    "width": 1785,
+    "height": 2526
+  },
+  "science9-exams": {
+    "rev": "4c9e33c94fce",
+    "count": 34,
+    "width": 1785,
+    "height": 2526
+  },
+  "science9-solved": {
+    "rev": "61cfcbec25ba",
+    "count": 17,
     "width": 1785,
     "height": 2526
   }

@@ -1,4 +1,4 @@
-import copies from './pages/index.js?v=4';
+import copies from './pages/index.js?v=5';
 
 // Each file is a lossless full-page render of the matching print PDF.
 // Keep the image untouched, even for users with different system fonts.
@@ -13,8 +13,11 @@ export async function show(url, encoded = false) {
   const fragment = document.createDocumentFragment();
   const title = document.querySelector('h1').textContent;
 
-  const linked = document.body.classList.contains('math9');
-  const links = linked ? (await import('./pages/math9-links.js?v=1')).default[name] : null;
+  const science = document.body.classList.contains('science9');
+  const linked = science || document.body.classList.contains('math9');
+  const sourceLinks = science ? await import('./pages/science9-links.js?v=1')
+    : linked ? await import('./pages/math9-links.js?v=1') : null;
+  const links = sourceLinks?.default[name];
   function pageContent(image, index) {
     if (!links) return image;
     const sheet = document.createElement('div');
@@ -24,7 +27,7 @@ export async function show(url, encoded = false) {
       const jump = document.createElement('button');
       jump.type = 'button';
       const label = page === 0 ? 'العودة إلى الفهرس'
-        : name !== 'math9-exams' ? 'السؤال ' + numbers.format(row + 1)
+        : !name.endsWith('-exams') ? (science ? sourceLinks.topics[row] : 'السؤال ' + numbers.format(row + 1))
         : index > 0 ? 'العودة إلى النموذج'
         : (row < 5 ? 'النموذج ' : 'حلول النموذج ') + numbers.format(row % 5 + 1);
       jump.setAttribute('aria-label', label);
